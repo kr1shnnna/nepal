@@ -1,101 +1,119 @@
-
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 const CustomCursor = () => {
   const cursorRef = useRef(null);
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
+  const hasMoved = useRef(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [cursorMode, setCursorMode] = useState("default");
 
   useEffect(() => {
-    const canHover = window.matchMedia(
+    const supportsCustomCursor = window.matchMedia(
       "(hover: hover) and (pointer: fine)"
     ).matches;
 
-    if (!canHover) return;
+    if (!supportsCustomCursor || !cursorRef.current) return undefined;
 
     const cursor = cursorRef.current;
-    const dot = dotRef.current;
-    const ring = ringRef.current;
 
-    gsap.set([dot, ring], {
+    // Hide the browser cursor only on devices that have a precise pointer.
+    document.documentElement.classList.add("has-custom-cursor");
+
+    gsap.set(cursor, {
       xPercent: -50,
       yPercent: -50,
     });
 
-    const dotX = gsap.quickTo(dot, "x", {
-      duration: 0.08,
+    const moveX = gsap.quickTo(cursor, "x", {
+      duration: 0.12,
       ease: "power3.out",
     });
 
-    const dotY = gsap.quickTo(dot, "y", {
-      duration: 0.08,
+    const moveY = gsap.quickTo(cursor, "y", {
+      duration: 0.12,
       ease: "power3.out",
     });
 
-    const ringX = gsap.quickTo(ring, "x", {
-      duration: 0.35,
-      ease: "power3.out",
-    });
+    const handlePointerMove = (event) => {
+      if (!hasMoved.current) {
+        gsap.set(cursor, { x: event.clientX, y: event.clientY });
+        hasMoved.current = true;
+        setIsVisible(true);
+        return;
+      }
 
-    const ringY = gsap.quickTo(ring, "y", {
-      duration: 0.35,
-      ease: "power3.out",
-    });
-
-    const hoverTargets = "a, button, [data-cursor='hover']";
-
-    const handleMove = (event) => {
-      cursor.classList.add("is-visible");
-
-      dotX(event.clientX);
-      dotY(event.clientY);
-
-      ringX(event.clientX);
-      ringY(event.clientY);
+      moveX(event.clientX);
+      moveY(event.clientY);
     };
 
-    const handleOver = (event) => {
-      if (
-        event.target instanceof Element &&
-        event.target.closest(hoverTargets)
-      ) {
-        ring.classList.add("cursor-ring--active");
+    const handlePointerOver = (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const cursorTarget = event.target.closest("[data-cursor]");
+      setCursorMode(cursorTarget?.getAttribute("data-cursor") || "default");
+    };
+
+    const handlePointerOut = (event) => {
+      if (event.relatedTarget instanceof Element) {
+        const cursorTarget = event.relatedTarget.closest("[data-cursor]");
+        setCursorMode(cursorTarget?.getAttribute("data-cursor") || "default");
+      } else {
+        setCursorMode("default");
       }
     };
 
-    const handleOut = (event) => {
-      const nextTarget = event.relatedTarget;
-
-      if (
-        !(nextTarget instanceof Element) ||
-        !nextTarget.closest(hoverTargets)
-      ) {
-        ring.classList.remove("cursor-ring--active");
-      }
+    const hideCursor = () => {
+      setIsVisible(false);
+      setCursorMode("default");
     };
 
-    const handleLeave = () => {
-      cursor.classList.remove("is-visible");
+    const showCursor = () => {
+      if (hasMoved.current) setIsVisible(true);
     };
 
-    window.addEventListener("pointermove", handleMove);
-    window.addEventListener("pointerover", handleOver);
-    window.addEventListener("pointerout", handleOut);
-    window.addEventListener("pointerleave", handleLeave);
+    window.addEventListener("pointermove", handlePointerMove);
+    document.addEventListener("pointerover", handlePointerOver);
+    document.addEventListener("pointerout", handlePointerOut);
+    document.addEventListener("pointerleave", hideCursor);
+    document.addEventListener("pointerenter", showCursor);
+    window.addEventListener("blur", hideCursor);
+    window.addEventListener("focus", showCursor);
 
     return () => {
-      window.removeEventListener("pointermove", handleMove);
-      window.removeEventListener("pointerover", handleOver);
-      window.removeEventListener("pointerout", handleOut);
-      window.removeEventListener("pointerleave", handleLeave);
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("pointerover", handlePointerOver);
+      document.removeEventListener("pointerout", handlePointerOut);
+      document.removeEventListener("pointerleave", hideCursor);
+      document.removeEventListener("pointerenter", showCursor);
+      window.removeEventListener("blur", hideCursor);
+      window.removeEventListener("focus", showCursor);
+      document.documentElement.classList.remove("has-custom-cursor");
+      gsap.killTweensOf(cursor);
+      hasMoved.current = false;
     };
   }, []);
 
+  const cursorAppearance = {
+    default: "h-1.5 w-1.5 rounded-full bg-[#F5EFE3]",
+    brand:
+      "h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#DC143C] to-[#003893] shadow-[0_0_12px_rgba(220,20,60,0.28)]",
+    nav: "h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#DC143C] to-[#003893]",
+    cta: "h-2 w-2 rounded-full bg-[#D6B779]",
+  };
+
   return (
-    <div className="custom-cursor" ref={cursorRef}>
-      <div className="cursor-ring" ref={ringRef} />
-      <div className="cursor-dot" ref={dotRef} />
+    <div
+      ref={cursorRef}
+      aria-hidden="true"
+      className={`pointer-events-none fixed left-0 top-0 z-[9999] grid place-items-center transition-opacity duration-200 ${
+        isVisible ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <span
+        className={`block transition-[width,height,border-radius,background-color] duration-300 ${
+          cursorAppearance[cursorMode] || cursorAppearance.default
+        }`}
+      />
     </div>
   );
 };

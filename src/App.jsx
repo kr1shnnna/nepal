@@ -1,24 +1,36 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CustomCursor from "./components/CustomCursor";
-import IntroLoader from "./components/IntroLoader";
+import LandingIntro from "./components/LandingIntro";
 import Hero from "./sections/Hero";
 
 function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  useEffect(() => {
+    if (hasEntered) return undefined;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [hasEntered]);
 
   return (
     <>
       <CustomCursor />
-
-      <main>
-        <Hero />
-      </main>
-
-      {showIntro && (
-        <IntroLoader
-          onComplete={() => setShowIntro(false)}
-        />
+      {hasEntered ? (
+        <main>
+          <Hero />
+        </main>
+      ) : (
+        <LandingIntro onEnter={() => setHasEntered(true)} />
       )}
     </>
   );
