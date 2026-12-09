@@ -1,29 +1,14 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  font-family: "Manrope", sans-serif;
-  background: #F5EFE3;
-  color: #17231E;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  width: 100%;
+@theme {
+  --font-deva: "Noto Serif Devanagari", serif;
+  --font-manrope: "Manrope", sans-serif;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
 }
-
-button, a {
-  cursor: pointer;
-}
-
