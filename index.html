@@ -4,7 +4,37 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml"  />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Nepal</title>
+
+
+
+     <script>
+  // Always start the website at the top on a fresh page load
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  // Remove any previous section hash
+  if (window.location.hash) {
+    history.replaceState(
+      history.state,
+      "",
+      window.location.pathname + window.location.search
+    );
+  }
+
+  // Ensure the page starts at the top
+  window.scrollTo(0, 0);
+
+  window.addEventListener(
+    "pageshow",
+    () => window.scrollTo(0, 0),
+    { once: true }
+  );
+</script>
+
+
   </head>
   <body>
     <div id="root"></div>
