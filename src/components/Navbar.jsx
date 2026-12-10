@@ -8,25 +8,49 @@ const navigationItems = [
 
 
 
+
+
+
+
+
 const FlagFill = ({ children, baseColor = "text-[#F5EFE3]" }) => {
   return (
     <span
-      className={`inline-block
-        bg-[linear-gradient(90deg,#DC143C_0%,#003893_100%)]
-        [background-size:0%_100%]
-        [background-position:left]
-        [background-repeat:no-repeat]
-        bg-clip-text
-        ${baseColor}
-        transition-[background-size,color]
-        duration-700 ease-out
-        group-hover:[background-size:100%_100%]
-        group-hover:text-transparent`}
+      className={`relative inline-grid align-baseline whitespace-nowrap ${baseColor}`}
     >
-      {children}
+      {/* Original text */}
+      <span className="[grid-area:1/1] inline-block whitespace-nowrap">
+        {children}
+      </span>
+
+      {/* Flag gradient overlay */}
+      <span
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          [grid-area:1/1]
+          inline-block
+          whitespace-nowrap
+          bg-gradient-to-r
+          from-[#DC143C] to-[#003893]
+          bg-clip-text
+          text-transparent
+          [clip-path:inset(-0.2em_100%_-0.2em_0)]
+          transition-[clip-path]
+          duration-700
+          ease-in-out
+          group-hover:[clip-path:inset(-0.2em_0_-0.2em_0)]
+        "
+      >
+        {children}
+      </span>
     </span>
   );
 };
+
+
+
+
 
 
 const Navbar = () => {
@@ -34,19 +58,21 @@ const Navbar = () => {
     <header className="relative z-30 flex items-center justify-between px-[6%] py-7">
      
 
+
+
+
 <a
   href="#home"
-  aria-label="Nepal home"
   data-cursor="brand"
-  className="group inline-flex items-baseline gap-0
-    text-3xl font-bold font-deva"
+  className="group inline-flex items-baseline
+    font-deva text-3xl font-bold"
 >
-  <FlagFill>नेपाल</FlagFill>
-
-  <FlagFill baseColor="text-[#DC143C]">
-    .
-  </FlagFill>
+  <FlagFill>Nepal</FlagFill>
+  <FlagFill baseColor="text-[#DC143C]">.</FlagFill>
 </a>
+
+
+
 
 
 

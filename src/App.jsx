@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import CustomCursor from "./components/CustomCursor";
+
 import LandingIntro from "./components/LandingIntro";
 import Hero from "./sections/Hero";
 
@@ -24,7 +24,7 @@ function App() {
 
   return (
     <>
-      <CustomCursor />
+  
       {hasEntered ? (
         <main>
           <Hero />
