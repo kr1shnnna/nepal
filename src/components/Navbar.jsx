@@ -43,7 +43,8 @@ const FlagFill = ({ children, baseColor = "#F5EFE3" }) => {
 
 const Navbar = () => {
   return (
-    <header className="relative z-30 flex items-center justify-between px-[6%] py-7">
+   
+    <header className="relative z-30 grid grid-cols-[1fr_auto_1fr] items-center px-[6%] py-7">
 
       {/* Nepal logo */}
       <a
@@ -64,7 +65,7 @@ const Navbar = () => {
       {/* Navigation */}
       <nav
         aria-label="Main navigation"
-        className="hidden items-center gap-8 md:flex lg:gap-10"
+      className="col-start-2 hidden items-center gap-8 md:flex lg:gap-10"
       >
         {navigationItems.map((item) => (
           <a
@@ -91,7 +92,6 @@ const Navbar = () => {
           text-[#F5EFE3]/85
         "
       >
-        <FlagFill>EXPLORE</FlagFill>
       </a>
 
     </header>

@@ -1,44 +1,97 @@
 
 import { useEffect, useState } from "react";
+
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import "lenis/dist/lenis.css";
+
 import LandingIntro from "./components/LandingIntro";
 import Hero from "./sections/Hero";
+import Discover from "./sections/Discover";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [hasEntered, setHasEntered] = useState(false);
 
-  // Prevent scrolling and interaction until the intro finishes.
+  // Lock scrolling during the Everest landing screen
   useEffect(() => {
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const body = document.body;
+    const html = document.documentElement;
+
+    const previousBodyOverflow = body.style.overflow;
+    const previousHtmlOverflow = html.style.overflow;
 
     if (!hasEntered) {
-      document.body.style.overflow = "hidden";
-      document.documentElement.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+      html.style.overflow = "hidden";
       window.scrollTo(0, 0);
     }
 
     return () => {
-      document.body.style.overflow = previousBodyOverflow;
-      document.documentElement.style.overflow = previousHtmlOverflow;
+      body.style.overflow = previousBodyOverflow;
+      html.style.overflow = previousHtmlOverflow;
+    };
+  }, [hasEntered]);
+
+  // Initialize Lenis and synchronize with GSAP
+  useEffect(() => {
+    if (!hasEntered) return;
+
+    const lenis = new Lenis({
+      autoRaf: false,
+      anchors: true,
+      duration: 1.2,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      syncTouch: false,
+      respectReducedMotion: true,
+    });
+
+    // Update ScrollTrigger whenever Lenis scrolls
+    const handleScroll = () => {
+      ScrollTrigger.update();
+    };
+
+    lenis.on("scroll", handleScroll);
+
+    // Drive Lenis through GSAP's ticker
+    const updateLenis = (time) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
+
+    // Refresh triggers after the homepage becomes visible
+    const refreshFrame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(refreshFrame);
+
+      gsap.ticker.remove(updateLenis);
+      lenis.destroy();
+
+      gsap.ticker.lagSmoothing(500, 33);
     };
   }, [hasEntered]);
 
   return (
     <>
-      {/* Actual homepage underneath the landing screen */}
+      {/* Actual website */}
       <main
         aria-hidden={!hasEntered}
         inert={!hasEntered}
-        className={
-          hasEntered
-            ? ""
-            : "pointer-events-none select-none"
-        }
       >
         <Hero />
+        <Discover />
       </main>
 
-      {/* Cinematic Everest entrance */}
+      {/* Everest landing screen */}
       {!hasEntered && (
         <LandingIntro
           onEnter={() => setHasEntered(true)}
