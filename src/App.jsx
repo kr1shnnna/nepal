@@ -1,20 +1,21 @@
-import { useEffect, useState } from "react";
 
+import { useEffect, useState } from "react";
 import LandingIntro from "./components/LandingIntro";
 import Hero from "./sections/Hero";
 
 function App() {
   const [hasEntered, setHasEntered] = useState(false);
 
+  // Prevent scrolling and interaction until the intro finishes.
   useEffect(() => {
-    if (hasEntered) return undefined;
-
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
 
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    window.scrollTo(0, 0);
+    if (!hasEntered) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      window.scrollTo(0, 0);
+    }
 
     return () => {
       document.body.style.overflow = previousBodyOverflow;
@@ -24,13 +25,24 @@ function App() {
 
   return (
     <>
-  
-      {hasEntered ? (
-        <main>
-          <Hero />
-        </main>
-      ) : (
-        <LandingIntro onEnter={() => setHasEntered(true)} />
+      {/* Actual homepage underneath the landing screen */}
+      <main
+        aria-hidden={!hasEntered}
+        inert={!hasEntered}
+        className={
+          hasEntered
+            ? ""
+            : "pointer-events-none select-none"
+        }
+      >
+        <Hero />
+      </main>
+
+      {/* Cinematic Everest entrance */}
+      {!hasEntered && (
+        <LandingIntro
+          onEnter={() => setHasEntered(true)}
+        />
       )}
     </>
   );

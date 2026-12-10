@@ -11,42 +11,34 @@ const navigationItems = [
 
 
 
-
-
-const FlagFill = ({ children, baseColor = "text-[#F5EFE3]" }) => {
+const FlagFill = ({ children, baseColor = "#F5EFE3" }) => {
   return (
     <span
-      className={`relative inline-grid align-baseline whitespace-nowrap ${baseColor}`}
+      className="
+        inline-block whitespace-nowrap
+        bg-clip-text text-transparent
+        [-webkit-background-clip:text]
+        [-webkit-text-fill-color:transparent]
+        [background-size:0%_100%,100%_100%]
+        [background-position:left_center]
+        [background-repeat:no-repeat]
+        transition-[background-size]
+        duration-700 ease-in-out
+        group-hover:[background-size:100%_100%,100%_100%]
+      "
+      style={{
+        backgroundImage: `
+          linear-gradient(90deg, #DC143C 0%, #003893 100%),
+          linear-gradient(${baseColor}, ${baseColor})
+        `,
+      }}
     >
-      {/* Original text */}
-      <span className="[grid-area:1/1] inline-block whitespace-nowrap">
-        {children}
-      </span>
-
-      {/* Flag gradient overlay */}
-      <span
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          [grid-area:1/1]
-          inline-block
-          whitespace-nowrap
-          bg-gradient-to-r
-          from-[#DC143C] to-[#003893]
-          bg-clip-text
-          text-transparent
-          [clip-path:inset(-0.2em_100%_-0.2em_0)]
-          transition-[clip-path]
-          duration-700
-          ease-in-out
-          group-hover:[clip-path:inset(-0.2em_0_-0.2em_0)]
-        "
-      >
-        {children}
-      </span>
+      {children}
     </span>
   );
 };
+
+
 
 
 
@@ -61,15 +53,24 @@ const Navbar = () => {
 
 
 
+
+
+
 <a
   href="#home"
-  data-cursor="brand"
-  className="group inline-flex items-baseline
-    font-deva text-3xl font-bold"
+  aria-label="Nepal home"
+  className="
+    group inline-flex items-baseline gap-0
+    font-manrope text-3xl font-bold
+    tracking-tight leading-none
+      drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]
+  "
 >
   <FlagFill>Nepal</FlagFill>
-  <FlagFill baseColor="text-[#DC143C]">.</FlagFill>
+
+  <FlagFill baseColor="#DC143C">.</FlagFill>
 </a>
+
 
 
 
