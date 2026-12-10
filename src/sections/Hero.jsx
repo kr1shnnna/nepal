@@ -101,27 +101,32 @@ const Hero = () => {
           src="/images/boudhanath-hero.webp"
           alt="Boudhanath Stupa in Kathmandu, Nepal"
           fetchPriority="high"
-          className="hero-image h-full w-full
-            object-cover object-center"
+         
+          className="hero-image h-full w-full object-cover object-[50%_38%]"
         />
       </div>
 
       {/* Cinematic overlays */}
-      <div
-        className="pointer-events-none absolute inset-0 -z-10
-          bg-gradient-to-r
-          from-[#061B2A]/85
-          via-[#061B2A]/45
-          to-[#061B2A]/10"
-      />
+     
+     <div
+  className="pointer-events-none absolute inset-0 -z-10
+    bg-gradient-to-r
+    from-[#061B2A]/70
+    via-[#061B2A]/30
+    to-transparent"
+/>
 
-      <div
-        className="pointer-events-none absolute inset-0 -z-10
-          bg-gradient-to-b
-          from-[#061B2A]/35
-          via-transparent
-          to-[#061B2A]/65"
-      />
+    
+
+    <div
+  className="pointer-events-none absolute inset-0 -z-10
+    bg-gradient-to-b
+    from-[#061B2A]/20
+    via-transparent
+    to-[#061B2A]/45"
+/>
+
+
 
       {/* Navigation */}
       <Navbar />
@@ -164,24 +169,43 @@ const Hero = () => {
             that make Nepal extraordinary.
           </p>
 
-          <a
-            href="#discover"
-            className="hero-cta mt-10 inline-flex
-              items-center justify-center
-              border border-[#E8BF76]/70
-              bg-[#061B2A]/25
-              px-8 py-4
-              text-[10px] font-medium
-              tracking-[2px] text-[#FFF8EA]
-              backdrop-blur-sm
-              transition-all duration-500
-              hover:-translate-y-1
-              hover:border-[#E8BF76]
-              hover:bg-[#E8BF76]
-              hover:text-[#061B2A]"
-          >
-            DISCOVER NEPAL
-          </a>
+        
+
+
+
+
+<a
+  href="#discover"
+  className="hero-cta group mt-10 inline-flex
+    items-center gap-4 text-[#FFF8EA]
+    transition-colors duration-300
+    hover:text-[#E8BF76]"
+>
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    aria-hidden="true"
+    className="h-10 w-10 shrink-0
+      transition-transform duration-500
+      group-hover:translate-y-1"
+  >
+    <path
+      d="M50 8 V78 M32 57 C41 60 47 69 50 81 C53 69 59 60 68 57"
+      stroke="currentColor"
+      strokeWidth="4.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+
+  <span className="text-[10px] font-semibold
+    tracking-[2.5px]">
+    DISCOVER NEPAL
+  </span>
+</a>
+
+
+
 
         </div>
       </div>
