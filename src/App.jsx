@@ -13,6 +13,7 @@ import Discover from "./sections/Discover";
 import Heritage from "./sections/Heritage";
 import Culture from "./sections/Culture";
 import Gallery from "./sections/Gallery";
+import Footer from "./components/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,7 @@ function App() {
         <Heritage />
         <Culture />
         <Gallery />
+        <Footer />
       </main>
 
       {/* Everest landing screen */}
