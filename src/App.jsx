@@ -12,6 +12,7 @@ import Hero from "./sections/Hero";
 import Discover from "./sections/Discover";
 import Heritage from "./sections/Heritage";
 import Culture from "./sections/Culture";
+import Gallery from "./sections/Gallery";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,6 +94,7 @@ function App() {
         <Discover />
         <Heritage />
         <Culture />
+        <Gallery />
       </main>
 
       {/* Everest landing screen */}
