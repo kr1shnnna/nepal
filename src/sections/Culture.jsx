@@ -74,7 +74,7 @@ const cultureStories = [
     number: "05",
     name: "मिथिला कला",
     english: "MITHILA ART",
-    region: "JANAKPUR COMMUNITY",
+    region: "MITHILA COMMUNITY",
     subtitle: "ART THAT TELLS STORIES",
     description:
       "Discover the expressive world of Mithila painting, where intricate patterns, nature, mythology and everyday life become works of art.",
@@ -87,7 +87,7 @@ const cultureStories = [
     number: "06",
     name: "मणि रिम्दु",
     english: "MANI RIMDU",
-    region: "EVEREST REGION · SHERPA COMMUNITY",
+    region: "SHERPA COMMUNITY",
     subtitle: "SPIRITUALITY OF THE HIMALAYAS",
     description:
       "At Himalayan monasteries, this Buddhist festival brings together sacred ceremonies, masked dances and generations of spiritual traditions.",
