@@ -11,6 +11,7 @@ import LandingIntro from "./components/LandingIntro";
 import Hero from "./sections/Hero";
 import Discover from "./sections/Discover";
 import Heritage from "./sections/Heritage";
+import Culture from "./sections/Culture";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,6 +92,7 @@ function App() {
         <Hero />
         <Discover />
         <Heritage />
+        <Culture />
       </main>
 
       {/* Everest landing screen */}

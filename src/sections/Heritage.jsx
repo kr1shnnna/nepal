@@ -17,7 +17,6 @@ const heritagePlaces = [
     image: "/images/heritage-pashupatinath.webp",
     imageAlt: "Pashupatinath Temple in Kathmandu, Nepal",
     position: "center",
-    parallax: "subtle",
     overlay:
       "from-[#101E19]/90 via-[#101E19]/20 to-transparent",
   },
@@ -31,7 +30,6 @@ const heritagePlaces = [
     image: "/images/heritage-patan.png",
     imageAlt: "Krishna Mandir and historic architecture in Patan",
     position: "center",
-    parallax: "subtle",
     overlay:
       "from-[#101E19]/95 via-[#101E19]/50 to-[#101E19]/15",
   },
@@ -47,40 +45,40 @@ const Heritage = () => {
       ).matches;
 
       // --------------------------------
-      // SCROLL REVEAL ANIMATIONS
-      // --------------------------------
-
-      const elements = gsap.utils.toArray(
-        "[data-heritage-reveal]",
-        sectionRef.current
-      );
-
-      elements.forEach((element) => {
-        gsap.fromTo(
-          element,
-          {
-            y: 32,
-            autoAlpha: 0,
-          },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 88%",
-              once: true,
-            },
-          }
-        );
-      });
-
-      // --------------------------------
-      // IMAGE PARALLAX
+      // SCROLL REVEAL
       // --------------------------------
 
       if (!prefersReducedMotion) {
+        const elements = gsap.utils.toArray(
+          "[data-heritage-reveal]",
+          sectionRef.current
+        );
+
+        elements.forEach((element) => {
+          gsap.fromTo(
+            element,
+            {
+              y: 30,
+              autoAlpha: 0,
+            },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        });
+
+        // --------------------------------
+        // IMAGE PARALLAX
+        // --------------------------------
+
         const images = gsap.utils.toArray(
           "[data-heritage-parallax]",
           sectionRef.current
@@ -90,9 +88,7 @@ const Heritage = () => {
           const intensity =
             image.dataset.parallax === "featured" ? 5 : 2.5;
 
-          const card = image.closest(
-            "[data-parallax-card]"
-          );
+          const card = image.closest("[data-parallax-card]");
 
           if (!card) return;
 
@@ -128,7 +124,10 @@ const Heritage = () => {
     >
       <div className="mx-auto max-w-[1600px] px-6 py-20 sm:px-10 sm:py-24 md:px-16 lg:px-24 lg:py-28">
 
-        {/* SECTION INTRO */}
+        {/* =================================
+            SECTION INTRO
+        ================================= */}
+
         <div
           data-heritage-reveal
           className="mb-12 grid gap-6 md:grid-cols-2 md:items-end lg:mb-16"
@@ -154,16 +153,17 @@ const Heritage = () => {
           </p>
         </div>
 
-        {/* --------------------------------
-            FEATURED — BHAKTAPUR
-        -------------------------------- */}
+        {/* =================================
+            01 — BHAKTAPUR
+            FULL-WIDTH FEATURE
+        ================================= */}
 
         <article
           data-heritage-reveal
           data-parallax-card
-          className="group relative isolate mb-6 min-h-[430px] overflow-hidden bg-[#263B34] sm:min-h-[520px] lg:mb-8 lg:min-h-[620px]"
+          className="group relative isolate mb-7 min-h-[430px] overflow-hidden bg-[#263B34] sm:min-h-[520px] lg:mb-10 lg:min-h-[620px]"
         >
-          {/* Parallax image wrapper */}
+          {/* Parallax image */}
           <div
             data-heritage-parallax="featured"
             className="absolute inset-x-0 -top-[8%] z-0 h-[116%] overflow-hidden will-change-transform"
@@ -177,31 +177,31 @@ const Heritage = () => {
             />
           </div>
 
-          {/* Lighter cinematic overlay */}
+          {/* Cinematic overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#101E19]/82 via-[#101E19]/15 to-[#101E19]/5"
+            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#101E19]/85 via-[#101E19]/15 to-[#101E19]/5"
           />
 
-          {/* Image label */}
+          {/* Location label */}
           <div className="absolute left-7 top-7 z-20 sm:left-10 sm:top-10">
-            <span className="text-[10px] font-medium tracking-[0.22em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            <span className="text-[10px] font-medium tracking-[0.22em] text-white drop-shadow-lg">
               01 / BHAKTAPUR
             </span>
           </div>
 
-          {/* Featured content */}
+          {/* Content */}
           <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-10 lg:p-14">
 
-            <p className="mb-5 text-[10px] font-medium tracking-[0.25em] text-[#F2C777] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            <p className="mb-5 text-[10px] font-medium tracking-[0.25em] text-[#F2C777] drop-shadow-lg">
               THE LIVING HERITAGE OF NEPAL
             </p>
 
-            <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-[0_3px_15px_rgba(0,0,0,0.65)] sm:text-5xl lg:text-6xl">
+            <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-lg sm:text-5xl lg:text-6xl">
               भक्तपुर दरबार क्षेत्र
             </h3>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] sm:text-base">
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 drop-shadow-lg sm:text-base">
               A historic city of intricate wood carvings,
               traditional courtyards and magnificent
               Newari architecture, where history lives
@@ -211,9 +211,11 @@ const Heritage = () => {
           </div>
         </article>
 
-        {/* --------------------------------
-            PASHUPATINATH + PATAN
-        -------------------------------- */}
+        {/* =================================
+            02 — PASHUPATINATH
+            03 — PATAN
+            TWO-COLUMN LAYOUT
+        ================================= */}
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
 
@@ -222,11 +224,11 @@ const Heritage = () => {
               key={place.english}
               data-heritage-reveal
               data-parallax-card
-              className="group relative isolate min-h-[430px] overflow-hidden bg-[#263B34] sm:min-h-[520px]"
+              className="group relative isolate min-h-[460px] overflow-hidden bg-[#263B34] sm:min-h-[520px] lg:min-h-[560px]"
             >
-              {/* Parallax image wrapper */}
+              {/* Parallax image */}
               <div
-                data-heritage-parallax={place.parallax}
+                data-heritage-parallax="subtle"
                 className="absolute inset-x-0 -top-[8%] z-0 h-[116%] overflow-hidden will-change-transform"
               >
                 <img
@@ -241,31 +243,31 @@ const Heritage = () => {
                 />
               </div>
 
-              {/* Individual image overlay */}
+              {/* Individual overlay */}
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 z-10 bg-gradient-to-t ${place.overlay}`}
               />
 
-              {/* Number */}
-              <div className="absolute left-7 top-8 z-20 sm:left-9">
-                <span className="text-[10px] font-medium tracking-[0.22em] text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              {/* Location label */}
+              <div className="absolute left-7 top-8 z-20 sm:left-9 sm:top-9">
+                <span className="text-[10px] font-medium tracking-[0.22em] text-white/95 drop-shadow-lg">
                   {place.number} / {place.english}
                 </span>
               </div>
 
               {/* Content */}
-              <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-9">
+              <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-9 lg:p-10">
 
-                <p className="mb-5 text-[10px] font-medium tracking-[0.23em] text-[#F2C777] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                <p className="mb-5 text-[10px] font-medium tracking-[0.23em] text-[#F2C777] drop-shadow-lg">
                   {place.subtitle}
                 </p>
 
-                <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-[0_3px_15px_rgba(0,0,0,0.75)] sm:text-5xl">
+                <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-lg sm:text-5xl">
                   {place.name}
                 </h3>
 
-                <p className="mt-5 max-w-sm text-sm leading-7 text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                <p className="mt-5 max-w-md text-sm leading-7 text-white/90 drop-shadow-md">
                   {place.description}
                 </p>
 
@@ -275,21 +277,113 @@ const Heritage = () => {
 
         </div>
 
-        {/* --------------------------------
-            SWAYAMBHUNATH — EDITORIAL
-        -------------------------------- */}
+      
+
+{/* =================================
+    04 — JANAKI MANDIR
+    FULL-WIDTH CINEMATIC FEATURE
+================================= */}
+
+<article
+  data-heritage-reveal
+  data-parallax-card
+  className="group relative isolate mt-8
+    min-h-[520px] overflow-hidden
+    bg-[#263B34]
+    sm:min-h-[580px]
+    lg:aspect-[2.6/1] lg:min-h-0"
+>
+  {/* Full-width photograph */}
+  <div
+    data-heritage-parallax="featured"
+    className="absolute inset-x-0 -top-[6%] z-0
+      h-[112%] overflow-hidden will-change-transform"
+  >
+    <img
+      src="/images/heritage-janaki.png"
+      alt="Janaki Mandir in Janakpur, Nepal, at sunset"
+      loading="lazy"
+      decoding="async"
+      className="h-full w-full object-cover object-center
+        transition-transform duration-1000 ease-out
+        group-hover:scale-105"
+    />
+  </div>
+
+  {/* Cinematic text contrast */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-10
+      bg-gradient-to-r
+      from-[#101E19]/65 via-[#101E19]/20 to-transparent"
+  />
+
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-10
+      bg-gradient-to-t
+      from-[#101E19]/85 via-[#101E19]/15 to-transparent"
+  />
+
+  {/* Numbering */}
+  <div className="absolute left-7 top-7 z-20
+    sm:left-10 sm:top-10">
+    <span className="text-[10px] font-medium
+      tracking-[0.22em] text-white
+      drop-shadow-lg">
+      04 / JANAKI TEMPLE
+    </span>
+  </div>
+
+  {/* Cultural content */}
+  <div className="absolute inset-x-0 bottom-0 z-20
+    max-w-3xl p-7 sm:p-10 lg:p-14">
+
+    <p className="mb-5 text-[10px] font-medium
+      tracking-[0.25em] text-[#F2C777]
+      drop-shadow-lg">
+      THE HEART OF MITHILA
+    </p>
+
+    <h3 className="font-deva text-5xl font-medium
+      leading-tight text-[#FFF8EA]
+      drop-shadow-[0_3px_15px_rgba(0,0,0,0.65)]
+      sm:text-6xl lg:text-7xl">
+      जानकी मन्दिर
+    </h3>
+
+    <p className="mt-6 max-w-xl text-sm leading-7
+      text-white/90 drop-shadow-lg sm:text-base">
+      Dedicated to Goddess Sita, Janaki Mandir
+      stands as one of Janakpur's most recognisable
+      sacred landmarks, celebrating the architecture,
+      devotion and living heritage of Mithila.
+    </p>
+
+  </div>
+
+</article>
+
+
+
+
+    
+
+        {/* =================================
+            05 — SWAYAMBHUNATH
+            FINAL EDITORIAL FEATURE
+        ================================= */}
 
         <article
           data-heritage-reveal
-          className="group mt-6 grid overflow-hidden bg-[#20372D] md:mt-8 md:grid-cols-[1.05fr_0.95fr]"
+          data-parallax-card
+          className="group mt-8 grid overflow-hidden bg-[#20372D] md:min-h-[480px] md:grid-cols-[1.05fr_0.95fr]"
         >
-          {/* Image container */}
-          <div
-            data-parallax-card
-            className="relative min-h-[280px] overflow-hidden sm:min-h-[380px]"
-          >
+          {/* Image */}
+          <div className="relative min-h-[300px] overflow-hidden md:min-h-[480px]">
+
             <div
-              data-heritage-parallax="featured"
+              data-heritage-parallax="subtle"
               className="absolute inset-x-0 -top-[8%] z-0 h-[116%] overflow-hidden will-change-transform"
             >
               <img
@@ -300,29 +394,28 @@ const Heritage = () => {
                 className="h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
               />
             </div>
+
           </div>
 
-          {/* Information panel */}
-          <div className="flex flex-col justify-center bg-[#20372D] px-7 py-10 sm:px-10 sm:py-12 lg:px-14">
+          {/* Information */}
+          <div className="flex flex-col justify-center bg-[#20372D] px-7 py-12 sm:px-10 lg:px-14">
 
-            <p className="mb-5 text-[10px] font-medium tracking-[0.23em] text-[#E8BF76]">
-              THE HILLTOP STUPA
+            <p className="mb-6 text-[10px] font-medium tracking-[0.23em] text-white">
+              05 / THE HILLTOP STUPA
             </p>
 
             <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] sm:text-5xl">
               स्वयम्भूनाथ
             </h3>
 
-            <p className="mt-6 text-sm leading-8 text-white/75">
+            <p className="mt-7 max-w-lg text-sm leading-8 text-white/75">
               Overlooking the Kathmandu Valley, this
               sacred Buddhist site is known for its
               white dome, golden spire, prayer flags
               and enduring spiritual significance.
             </p>
 
-            <p className="mt-8 text-[10px] font-medium tracking-[0.22em] text-[#D6B779]">
-              KATHMANDU VALLEY · NEPAL
-            </p>
+            
 
           </div>
         </article>
