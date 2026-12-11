@@ -247,7 +247,7 @@ const handleEnter = () => {
           onClick={handleEnter}
           disabled={isLeaving}
           aria-label="Open Nepal"
-          className="landing-enter group mt-10 grid h-14 w-14 place-items-center bg-transparent text-[#FFF8EA]/90 transition-colors duration-300 hover:text-[#E8BF76] focus-visible:rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8BF76] disabled:pointer-events-none"
+          className="landing-enter group mt-10 grid h-14 w-14 place-items-center bg-transparent text-[#FFF8EA]/90 transition-colors duration-300 hover:text-[#E8BF76] focus-visible:rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8BF76] disabled:pointer-events-none hover:cursor-pointer"
         >
           <svg
             viewBox="0 0 100 100"

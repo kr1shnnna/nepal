@@ -1,5 +1,11 @@
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -117,15 +123,15 @@ const preloadImage = (src, cache) => {
         }
       }
 
+      if (!success) {
+        cache.delete(src);
+      }
+
       resolve(success);
     };
 
     image.onload = () => finish(true);
-
-    image.onerror = () => {
-      cache.delete(src);
-      finish(false);
-    };
+    image.onerror = () => finish(false);
 
     image.decoding = "async";
     image.src = src;
@@ -141,7 +147,7 @@ const preloadImage = (src, cache) => {
 };
 
 // --------------------------------
-// LANDING-STYLE ARROW
+// NEXT ARROW
 // --------------------------------
 
 const NextArrow = () => (
@@ -164,7 +170,7 @@ const NextArrow = () => (
 );
 
 // --------------------------------
-// SHARED CINEMATIC OVERLAY
+// CINEMATIC OVERLAY
 // --------------------------------
 
 const ImageOverlay = () => (
@@ -206,8 +212,9 @@ const Culture = () => {
 
   const isTransitioning = useRef(false);
   const directionRef = useRef(1);
-  const hasRenderedStory = useRef(false);
-  const transitionRef = useRef(null);
+
+  // Important: reset only AFTER React updates the image.
+  const pendingSlideResetRef = useRef(false);
 
   const prefersReducedMotion = useRef(
     typeof window !== "undefined" &&
@@ -216,49 +223,68 @@ const Culture = () => {
       ).matches
   );
 
+  const hasRenderedStory = useRef(false);
+  const transitionRef = useRef(null);
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewDirection, setPreviewDirection] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
 
   const activeStory = cultureStories[activeIndex];
 
-  const previewIndex =
-    (activeIndex +
-      previewDirection +
-      cultureStories.length) %
-    cultureStories.length;
+  // Keep BOTH neighbouring photographs mounted.
+  const nextStory =
+    cultureStories[
+      (activeIndex + 1) % cultureStories.length
+    ];
 
-  const previewStory = cultureStories[previewIndex];
+  const previousStory =
+    cultureStories[
+      (activeIndex - 1 + cultureStories.length) %
+        cultureStories.length
+    ];
 
   // --------------------------------
-  // PRELOAD CURRENT + NEIGHBOURING
+  // PRELOAD CURRENT + BOTH NEIGHBOURS
   // --------------------------------
 
   useEffect(() => {
-    const previousIndex =
-      (activeIndex - 1 + cultureStories.length) %
-      cultureStories.length;
-
-    const nextIndex =
-      (activeIndex + 1) % cultureStories.length;
-
     preloadImage(
-      cultureStories[activeIndex].image,
+      activeStory.image,
       imageCacheRef.current
     );
 
     preloadImage(
-      cultureStories[previousIndex].image,
+      nextStory.image,
       imageCacheRef.current
     );
 
     preloadImage(
-      cultureStories[nextIndex].image,
+      previousStory.image,
       imageCacheRef.current
     );
   }, [activeIndex]);
 
-  // Clean up any running transition on unmount.
+  // --------------------------------
+  // CRITICAL FIX:
+  // RESET SLIDE AFTER DOM UPDATE
+  // --------------------------------
+
+  useLayoutEffect(() => {
+    if (!pendingSlideResetRef.current) return;
+    if (!slideRef.current) return;
+
+    // React has now committed the incoming image.
+    // Clear the outgoing slide's transform BEFORE paint.
+
+    gsap.set(slideRef.current, {
+      clearProps: "transform",
+    });
+
+    pendingSlideResetRef.current = false;
+  }, [activeIndex]);
+
+  // Clean up on unmount.
   useEffect(() => {
     return () => {
       transitionRef.current?.kill();
@@ -266,7 +292,7 @@ const Culture = () => {
   }, []);
 
   // --------------------------------
-  // SECTION ENTRANCE ANIMATION
+  // SECTION ENTRANCE
   // --------------------------------
 
   useGSAP(
@@ -318,7 +344,7 @@ const Culture = () => {
 
   // --------------------------------
   // INCOMING TEXT ANIMATION
-  // IMAGE IS NOT FADED OR SCALED
+  // IMAGE IS NEVER FADED
   // --------------------------------
 
   useGSAP(
@@ -346,8 +372,6 @@ const Culture = () => {
         return;
       }
 
-      const direction = directionRef.current;
-
       const timeline = gsap.timeline({
         onComplete: () => {
           isTransitioning.current = false;
@@ -357,7 +381,7 @@ const Culture = () => {
       timeline.fromTo(
         copy,
         {
-          x: direction * 12,
+          x: directionRef.current * 12,
           y: 10,
           autoAlpha: 0,
         },
@@ -371,9 +395,7 @@ const Culture = () => {
         }
       );
 
-      return () => {
-        timeline.kill();
-      };
+      return () => timeline.kill();
     },
     {
       scope: stageRef,
@@ -388,13 +410,10 @@ const Culture = () => {
 
   const changeStory = async (direction, width) => {
     if (isTransitioning.current) return;
-
     if (!slideRef.current) return;
 
     isTransitioning.current = true;
     directionRef.current = direction;
-
-    setPreviewDirection(direction);
 
     const nextIndex =
       (activeIndex +
@@ -402,18 +421,18 @@ const Culture = () => {
         cultureStories.length) %
       cultureStories.length;
 
-    const nextStory = cultureStories[nextIndex];
+    const incomingStory = cultureStories[nextIndex];
 
-    // Wait for the exact incoming image to load
-    // and decode before moving the current slide.
+    // Wait until the actual image is loaded AND decoded.
 
     const imageReady = await preloadImage(
-      nextStory.image,
+      incomingStory.image,
       imageCacheRef.current
     );
 
     if (!imageReady) {
       isTransitioning.current = false;
+      setPreviewDirection(1);
 
       gsap.to(slideRef.current, {
         x: 0,
@@ -421,12 +440,21 @@ const Culture = () => {
         ease: "power3.out",
       });
 
-      setPreviewDirection(1);
       return;
     }
 
-    // Give React a frame to paint the correct
-    // preloaded preview image underneath.
+    if (!slideRef.current) {
+      isTransitioning.current = false;
+      return;
+    }
+
+    // Change the visible background direction only
+    // after its photograph is ready.
+
+    setPreviewDirection(direction);
+
+    // Allow React to commit the background before
+    // beginning the outgoing transition.
 
     await new Promise((resolve) => {
       requestAnimationFrame(resolve);
@@ -437,15 +465,13 @@ const Culture = () => {
       return;
     }
 
-    // Respect reduced-motion preferences.
+    // Reduced-motion mode: swap without movement.
+
     if (prefersReducedMotion.current) {
-      gsap.set(slideRef.current, {
-        x: 0,
-      });
+      pendingSlideResetRef.current = true;
 
       setActiveIndex(nextIndex);
       setPreviewDirection(1);
-      isTransitioning.current = false;
 
       return;
     }
@@ -455,22 +481,19 @@ const Culture = () => {
         ? -(width || 1000) * 1.1
         : (width || 1000) * 1.1;
 
-    // The outgoing image remains fully opaque.
-    // No rotation, no fade, no scale.
+    // IMPORTANT:
+    // Do not reset x inside onComplete.
+    // React must update the image first.
 
     transitionRef.current = gsap.to(
       slideRef.current,
       {
         x: exitPosition,
-        duration: 0.5,
+        duration: 0.55,
         ease: "power3.in",
 
         onComplete: () => {
-          if (!slideRef.current) return;
-
-          gsap.set(slideRef.current, {
-            x: 0,
-          });
+          pendingSlideResetRef.current = true;
 
           setActiveIndex(nextIndex);
           setPreviewDirection(1);
@@ -486,7 +509,6 @@ const Culture = () => {
   const handlePointerDown = (event) => {
     if (isTransitioning.current) return;
 
-    // Keep the arrow button independent of dragging.
     if (
       event.target instanceof Element &&
       event.target.closest("[data-no-drag]")
@@ -539,8 +561,7 @@ const Culture = () => {
 
     if (Math.abs(deltaX) < 3) return;
 
-    // Drag left = next
-    // Drag right = previous
+    // Left = next, right = previous.
 
     const direction = deltaX < 0 ? 1 : -1;
 
@@ -548,9 +569,7 @@ const Culture = () => {
       current === direction ? current : direction
     );
 
-    // Only horizontal movement.
-    // No rotation or scaling during dragging.
-
+    // Move only horizontally.
     gsap.set(slideRef.current, {
       x: deltaX,
     });
@@ -570,11 +589,7 @@ const Culture = () => {
       return;
     }
 
-    const {
-      deltaX,
-      width,
-      pointerId,
-    } = drag;
+    const { deltaX, width, pointerId } = drag;
 
     dragRef.current.active = false;
     dragRef.current.pointerId = null;
@@ -589,16 +604,11 @@ const Culture = () => {
 
     setIsDragging(false);
 
-    const swipeThreshold = Math.max(
-      75,
-      width * 0.16
-    );
+    const threshold = Math.max(75, width * 0.16);
 
-    if (Math.abs(deltaX) > swipeThreshold) {
+    if (Math.abs(deltaX) > threshold) {
       changeStory(deltaX < 0 ? 1 : -1, width);
     } else {
-      // Return the current photograph smoothly.
-
       gsap.to(slideRef.current, {
         x: 0,
         duration: 0.4,
@@ -630,7 +640,7 @@ const Culture = () => {
   };
 
   // --------------------------------
-  // KEYBOARD NAVIGATION
+  // KEYBOARD
   // --------------------------------
 
   const handleKeyDown = (event) => {
@@ -687,10 +697,9 @@ const Culture = () => {
             art and communities that make Nepal
             a country of extraordinary cultural diversity.
           </p>
-
         </div>
 
-        {/* INTERACTIVE CULTURE STAGE */}
+        {/* CULTURE STAGE */}
 
         <div
           ref={stageRef}
@@ -722,34 +731,57 @@ const Culture = () => {
         >
 
           {/* --------------------------------
-              PRELOADED BACKGROUND STORY
-              VISIBLE UNDER CURRENT STORY
+              BOTH PREVIEW IMAGES
+              ALWAYS MOUNTED
           -------------------------------- */}
 
           <div
             className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#17231E]"
             aria-hidden="true"
           >
+
+            {/* NEXT IMAGE */}
+
             <img
-              key={`preview-${previewStory.id}`}
-              src={previewStory.image}
+              src={nextStory.image}
+              alt=""
+              draggable="false"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              style={{
+                objectPosition: nextStory.position,
+                opacity: previewDirection === 1 ? 1 : 0,
+              }}
+              className="absolute inset-0 h-full w-full object-cover
+                transition-transform duration-700 ease-out
+                group-hover:scale-[1.025]"
+            />
+
+            {/* PREVIOUS IMAGE */}
+
+            <img
+              src={previousStory.image}
               alt=""
               draggable="false"
               loading="eager"
               decoding="async"
               style={{
-                objectPosition: previewStory.position,
+                objectPosition: previousStory.position,
+                opacity: previewDirection === -1 ? 1 : 0,
               }}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover
+                transition-transform duration-700 ease-out
+                group-hover:scale-[1.025]"
             />
 
-            {/* Same overlays as the foreground image */}
             <ImageOverlay />
+
           </div>
 
           {/* --------------------------------
-              ACTIVE STORY
-              MOVES OUT TO REVEAL BACKGROUND
+              ACTIVE IMAGE
+              SLIDES AWAY
           -------------------------------- */}
 
           <div
@@ -762,7 +794,6 @@ const Culture = () => {
             <div className="absolute inset-0 z-0 overflow-hidden">
 
               <img
-                key={activeStory.id}
                 src={activeStory.image}
                 alt={activeStory.imageAlt}
                 draggable="false"
@@ -779,7 +810,7 @@ const Culture = () => {
 
             </div>
 
-            {/* Identical cinematic overlays */}
+            {/* Overlays */}
 
             <div className="pointer-events-none absolute inset-0 z-10">
               <ImageOverlay />
@@ -812,9 +843,7 @@ const Culture = () => {
                 aria-label={`Story ${activeIndex + 1} of ${cultureStories.length}`}
               >
                 {activeStory.number}
-                <span className="mx-1.5 text-white/45">
-                  /
-                </span>
+                <span className="mx-1.5 text-white/45">/</span>
                 {String(cultureStories.length).padStart(2, "0")}
               </p>
             </div>
@@ -831,8 +860,6 @@ const Culture = () => {
                 lg:justify-between lg:gap-8
                 lg:px-12 lg:pb-12"
             >
-
-              {/* Story text */}
 
               <div className="max-w-3xl">
 
@@ -896,6 +923,7 @@ const Culture = () => {
                   text-[#FFF8EA]
                   transition-colors duration-300
                   hover:text-[#F2C777]
+                  hover:cursor-pointer
                   focus-visible:outline-2
                   focus-visible:outline-offset-4
                   focus-visible:outline-[#F2C777]"
