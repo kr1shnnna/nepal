@@ -10,6 +10,7 @@ import "lenis/dist/lenis.css";
 import LandingIntro from "./components/LandingIntro";
 import Hero from "./sections/Hero";
 import Discover from "./sections/Discover";
+import Heritage from "./sections/Heritage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,6 +90,7 @@ function App() {
       >
         <Hero />
         <Discover />
+        <Heritage />
       </main>
 
       {/* Everest landing screen */}
