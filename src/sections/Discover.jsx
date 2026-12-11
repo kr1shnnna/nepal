@@ -18,6 +18,7 @@ const destinations = [
       "A land of ancient villages, dramatic cliffs and timeless Himalayan traditions.",
     image: "/images/mustang.webp",
     imageAlt: "The ancient settlement and landscape of Upper Mustang",
+    href: "/places/mustang",
   },
   {
     number: "03",

@@ -32,6 +32,7 @@ import Chitwan from "./pages/destinations/Chitwan";
 
 import Pokhara from "./pages/destinations/Pokhara";
 
+import Mustang from "./pages/destinations/Mustang";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,7 +41,7 @@ gsap.registerPlugin(ScrollTrigger);
    HOMEPAGE
 ========================================= */
 
-function HomePage({ hasEntered, setHasEntered, showLandingIntro }) {
+function HomePage({ hasEntered, setHasEntered, showLandingIntro ,scrollToSection}) {
   return (
     <div id="top">
 
@@ -49,7 +50,9 @@ function HomePage({ hasEntered, setHasEntered, showLandingIntro }) {
         aria-hidden={!hasEntered}
         inert={!hasEntered}
       >
-        <Hero />
+
+
+       <Hero onScrollTo={scrollToSection} />
         <Discover />
         <Heritage />
         <Culture />
@@ -115,6 +118,7 @@ function AppContent() {
 
 
 
+
   const scrollToSection = (selector) => {
   const target = document.querySelector(selector);
 
@@ -124,6 +128,7 @@ function AppContent() {
     lenisRef.current.scrollTo(target, {
       duration: 1.2,
       easing: (t) => 1 - Math.pow(1 - t, 4),
+      force: true,
     });
   } else {
     target.scrollIntoView({
@@ -132,6 +137,7 @@ function AppContent() {
     });
   }
 };
+
 
 
  
@@ -338,6 +344,12 @@ useLayoutEffect(() => {
   element={<Pokhara onScrollTo={scrollToSection} />}
 />
 
+
+
+<Route
+  path="/places/mustang"
+  element={<Mustang onScrollTo={scrollToSection} />}
+/>
 
 
       {/* 404 */}
