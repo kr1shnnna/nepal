@@ -30,6 +30,9 @@ import Footer from "./components/Footer";
 
 import Chitwan from "./pages/destinations/Chitwan";
 
+import Pokhara from "./pages/destinations/Pokhara";
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 
@@ -327,6 +330,14 @@ useLayoutEffect(() => {
         path="/places/chitwan"
         element={<Chitwan onScrollTo={scrollToSection}/>}
       />
+
+
+
+      <Route
+  path="/places/pokhara"
+  element={<Pokhara onScrollTo={scrollToSection} />}
+/>
+
 
 
       {/* 404 */}

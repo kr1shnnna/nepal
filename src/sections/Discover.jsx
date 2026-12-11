@@ -149,11 +149,21 @@ useGSAP(
         </div>
 
         {/* FEATURED DESTINATION — POKHARA */}
-        <article
+
+<Link
+  to="/places/pokhara"
+  className="block"
+  aria-label="Explore Pokhara"
+>
+
+
+   <article
           data-reveal
           data-parallax-card
           className="group relative isolate mb-6 min-h-[420px] overflow-hidden bg-[#17231E] sm:min-h-[500px] lg:mb-8 lg:min-h-[600px]"
         >
+
+
           
 
 
@@ -204,10 +214,32 @@ useGSAP(
               a new beginning.
             </p>
 
+
+            <span
+  className="
+    mt-6 inline-flex items-center gap-3
+    font-manrope text-[10px] tracking-[0.2em]
+    text-[#E8BF76]
+    transition-colors duration-300
+    group-hover:text-white
+  "
+>
+  EXPLORE POKHARA
+
+  <span className="transition-transform duration-300 group-hover:translate-x-2">
+    →
+  </span>
+</span>
+
+
           </div>
         </article>
 
-        {/* MUSTANG + CHITWAN */}
+  
+</Link>
+      
+
+       
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
 
         
@@ -274,9 +306,21 @@ useGSAP(
         </p>
 
         {destination.href && (
-          <p className="mt-5 font-manrope text-[10px] tracking-[0.2em] text-[#E8BF76]">
-            EXPLORE CHITWAN →
-          </p>
+        <span
+  className="
+    mt-6 inline-flex items-center gap-3
+    font-manrope text-[10px] tracking-[0.2em]
+    text-[#E8BF76]
+    transition-colors duration-300
+    group-hover:text-white
+  "
+>
+  EXPLORE CHITWAN
+
+  <span className="transition-transform duration-300 group-hover:translate-x-2">
+    →
+  </span>
+</span>
         )}
       </div>
     </Card>
