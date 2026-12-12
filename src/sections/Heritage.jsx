@@ -548,56 +548,115 @@ const Heritage = () => {
 
     
 
-        {/* =================================
-            05 — SWAYAMBHUNATH
-            FINAL EDITORIAL FEATURE
-        ================================= */}
+      
 
-        <article
-          data-heritage-reveal
-          data-parallax-card
-          className="group mt-8 grid overflow-hidden bg-[#20372D] md:min-h-[480px] md:grid-cols-[1.05fr_0.95fr]"
-        >
-          {/* Image */}
-          <div className="relative min-h-[300px] overflow-hidden md:min-h-[480px]">
 
-            <div
-              data-heritage-parallax="subtle"
-              className="absolute inset-x-0 -top-[8%] z-0 h-[116%] overflow-hidden will-change-transform"
-            >
-              <img
-                src="/images/heritage-swayambhu.jpg"
-                alt="Swayambhunath Stupa overlooking Kathmandu Valley"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
-              />
-            </div>
+{/* =================================
+    05 — SWAYAMBHUNATH
+    CLICKABLE EDITORIAL FEATURE
+================================= */}
 
-          </div>
+<Link
+  to="/places/swayambhunath"
+  aria-label="Read more about Swayambhunath"
+  className="group mt-8 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8BF76]"
+>
+  <article
+    data-heritage-reveal
+    data-parallax-card
+    className="
+      group relative grid overflow-hidden
+      bg-[#20372D]
+      md:min-h-[480px]
+      md:grid-cols-[1.05fr_0.95fr]
+      cursor-pointer
+    "
+  >
 
-          {/* Information */}
-          <div className="flex flex-col justify-center bg-[#20372D] px-7 py-12 sm:px-10 lg:px-14">
+    {/* Image */}
 
-            <p className="mb-6 text-[10px] font-medium tracking-[0.23em] text-white">
-              05 / THE HILLTOP STUPA
-            </p>
+    <div className="relative min-h-[300px] overflow-hidden md:min-h-[480px]">
 
-            <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] sm:text-5xl">
-              स्वयम्भूनाथ
-            </h3>
+      <div
+        data-heritage-parallax="subtle"
+        className="
+          absolute inset-x-0 -top-[8%]
+          z-0 h-[116%] overflow-hidden
+          will-change-transform
+        "
+      >
+        <img
+          src="/images/heritage-swayambhu.jpg"
+          alt="Swayambhunath Stupa overlooking Kathmandu Valley"
+          loading="lazy"
+          decoding="async"
+          className="
+            h-full w-full object-cover object-center
+            transition-transform duration-1000 ease-out
+            group-hover:scale-105
+          "
+        />
+      </div>
 
-            <p className="mt-7 max-w-lg text-sm leading-8 text-white/75">
-              Overlooking the Kathmandu Valley, this
-              sacred Buddhist site is known for its
-              white dome, golden spire, prayer flags
-              and enduring spiritual significance.
-            </p>
+    </div>
 
-            
 
-          </div>
-        </article>
+    {/* Information */}
+
+    <div
+      className="
+        flex flex-col justify-center
+        bg-[#20372D]
+        px-7 py-12
+        sm:px-10 lg:px-14
+      "
+    >
+
+      <p className="mb-6 text-[10px] font-medium tracking-[0.23em] text-white">
+        05 / THE HILLTOP STUPA
+      </p>
+
+      <h3 className="
+        font-deva text-4xl font-medium
+        leading-tight text-[#FFF8EA]
+        sm:text-5xl
+      ">
+        स्वयम्भूनाथ
+      </h3>
+
+      <p className="mt-7 max-w-lg text-sm leading-8 text-white/75">
+        Overlooking the Kathmandu Valley, this
+        sacred Buddhist site is known for its
+        white dome, golden spire, prayer flags
+        and enduring spiritual significance.
+      </p>
+
+
+      {/* Read More */}
+
+      <span
+        className="
+          mt-6 inline-flex items-center gap-3
+          font-manrope text-[10px] tracking-[0.2em]
+          text-[#E8BF76]
+          transition-colors duration-300
+          group-hover:text-white
+        "
+      >
+        READ MORE
+
+        <span className="transition-transform duration-300 group-hover:translate-x-2">
+          →
+        </span>
+      </span>
+
+    </div>
+
+  </article>
+</Link>
+
+
+
 
       </div>
     </section>
