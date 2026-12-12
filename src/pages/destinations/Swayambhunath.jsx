@@ -785,7 +785,7 @@ export default function Swayambhunath({ onScrollTo }) {
                 className="aspect-[3/4] w-full"
               />
 
-              <p className="mt-4 font-manrope text-[9px] tracking-[0.18em] text-[#D0D8D0]/60">
+              <p className="mt-4 font-manrope text-[9px] text-center tracking-[0.18em] text-[#D0D8D0]/60">
                 THE EYES OF THE BUDDHA
               </p>
 
@@ -924,7 +924,7 @@ export default function Swayambhunath({ onScrollTo }) {
                 className="aspect-[3/4] w-full"
               />
 
-              <p className="mt-4 font-manrope text-[9px] tracking-[0.18em] text-[#897D6A]">
+              <p className="mt-4 font-manrope text-[9px] text-center tracking-[0.18em] text-[#897D6A]">
                 THE STAIRWAY TO SWAYAMBHU
               </p>
 
@@ -1028,7 +1028,7 @@ export default function Swayambhunath({ onScrollTo }) {
                 className="aspect-[2729/3769] w-full"
               />
 
-              <p className="mt-4 font-manrope text-[9px] tracking-[0.18em] text-[#897D6A]">
+              <p className="mt-4 font-manrope text-[9px]  text-center tracking-[0.18em] text-[#897D6A]">
                 AJIMA SHRINES / SWAYAMBHUNATH
               </p>
 
@@ -1265,7 +1265,7 @@ export default function Swayambhunath({ onScrollTo }) {
                 className="aspect-[3/4] w-full"
               />
 
-              <p className="mt-4 font-manrope text-[9px] tracking-[0.18em] text-[#8B806F]">
+              <p className="mt-4 font-manrope text-[9px]  text-center tracking-[0.18em] text-[#8B806F]">
                 THE RESIDENTS OF THE HILL
               </p>
 
