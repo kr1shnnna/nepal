@@ -412,90 +412,136 @@ const Heritage = () => {
 
       
 
+
+
+
 {/* =================================
     04 — JANAKI MANDIR
     FULL-WIDTH CINEMATIC FEATURE
 ================================= */}
 
-<article
-  data-heritage-reveal
-  data-parallax-card
-  className="group relative isolate mt-8
-    min-h-[520px] overflow-hidden
-    bg-[#263B34]
-    sm:min-h-[580px]
-    lg:aspect-[2.6/1] lg:min-h-0"
+<Link
+  to="/places/janaki-mandir"
+  aria-label="Read more about Janaki Mandir"
+  className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8BF76]"
 >
-  {/* Full-width photograph */}
-  <div
-    data-heritage-parallax="featured"
-    className="absolute inset-x-0 -top-[6%] z-0
-      h-[112%] overflow-hidden will-change-transform"
+  <article
+    data-heritage-reveal
+    data-parallax-card
+    className="
+      group relative isolate mt-8
+      min-h-[520px] overflow-hidden
+      bg-[#263B34]
+      sm:min-h-[580px]
+      lg:aspect-[2.6/1] lg:min-h-0
+      cursor-pointer
+    "
   >
-    <img
-      src="/images/heritage-janaki.png"
-      alt="Janaki Mandir in Janakpur, Nepal, at sunset"
-      loading="lazy"
-      decoding="async"
-      className="h-full w-full object-cover object-center
-        transition-transform duration-1000 ease-out
-        group-hover:scale-105"
+
+    {/* Full-width photograph */}
+
+    <div
+      data-heritage-parallax="featured"
+      className="
+        absolute inset-x-0 -top-[6%] z-0
+        h-[112%] overflow-hidden
+        will-change-transform
+      "
+    >
+      <img
+        src="/images/heritage-janaki.webp"
+        alt="Janaki Mandir in Janakpur, Nepal, at sunset"
+        loading="lazy"
+        decoding="async"
+        className="
+          h-full w-full object-cover object-center
+          transition-transform duration-1000 ease-out
+          group-hover:scale-105
+        "
+      />
+    </div>
+
+
+    {/* Cinematic overlays */}
+
+    <div
+      aria-hidden="true"
+      className="
+        pointer-events-none absolute inset-0 z-10
+        bg-gradient-to-r
+        from-[#101E19]/65 via-[#101E19]/20 to-transparent
+      "
     />
-  </div>
 
-  {/* Cinematic text contrast */}
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-10
-      bg-gradient-to-r
-      from-[#101E19]/65 via-[#101E19]/20 to-transparent"
-  />
+    <div
+      aria-hidden="true"
+      className="
+        pointer-events-none absolute inset-0 z-10
+        bg-gradient-to-t
+        from-[#101E19]/85 via-[#101E19]/15 to-transparent
+      "
+    />
 
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-10
-      bg-gradient-to-t
-      from-[#101E19]/85 via-[#101E19]/15 to-transparent"
-  />
 
-  {/* Numbering */}
-  <div className="absolute left-7 top-7 z-20
-    sm:left-10 sm:top-10">
-    <span className="text-[10px] font-medium
-      tracking-[0.22em] text-white
-      drop-shadow-lg">
-      04 / JANAKI TEMPLE
-    </span>
-  </div>
+    {/* Numbering */}
 
-  {/* Cultural content */}
-  <div className="absolute inset-x-0 bottom-0 z-20
-    max-w-3xl p-7 sm:p-10 lg:p-14">
+    <div className="absolute left-7 top-7 z-20 sm:left-10 sm:top-10">
+      <span className="text-[10px] font-medium tracking-[0.22em] text-white drop-shadow-lg">
+        04 / JANAKI TEMPLE
+      </span>
+    </div>
 
-    <p className="mb-5 text-[10px] font-medium
-      tracking-[0.25em] text-[#F2C777]
-      drop-shadow-lg">
-      THE HEART OF MITHILA
-    </p>
 
-    <h3 className="font-deva text-5xl font-medium
-      leading-tight text-[#FFF8EA]
-      drop-shadow-[0_3px_15px_rgba(0,0,0,0.65)]
-      sm:text-6xl lg:text-7xl">
-      जानकी मन्दिर
-    </h3>
+    {/* Cultural content */}
 
-    <p className="mt-6 max-w-xl text-sm leading-7
-      text-white/90 drop-shadow-lg sm:text-base">
-      Dedicated to Goddess Sita, Janaki Mandir
-      stands as one of Janakpur's most recognisable
-      sacred landmarks, celebrating the architecture,
-      devotion and living heritage of Mithila.
-    </p>
+    <div className="absolute inset-x-0 bottom-0 z-20 max-w-3xl p-7 sm:p-10 lg:p-14">
 
-  </div>
+      <p className="mb-5 text-[10px] font-medium tracking-[0.25em] text-[#F2C777] drop-shadow-lg">
+        THE HEART OF MITHILA
+      </p>
 
-</article>
+      <h3 className="
+        font-deva text-5xl font-medium
+        leading-tight text-[#FFF8EA]
+        drop-shadow-[0_3px_15px_rgba(0,0,0,0.65)]
+        sm:text-6xl lg:text-7xl
+      ">
+        जानकी मन्दिर
+      </h3>
+
+      <p className="mt-6 max-w-xl text-sm leading-7 text-white/90 drop-shadow-lg sm:text-base">
+        Dedicated to Goddess Sita, Janaki Mandir
+        stands as one of Janakpur's most recognisable
+        sacred landmarks, celebrating the architecture,
+        devotion and living heritage of Mithila.
+      </p>
+
+
+      {/* Read More */}
+
+      <span
+        className="
+          mt-6 inline-flex items-center gap-3
+          font-manrope text-[10px] tracking-[0.2em]
+          text-[#E8BF76]
+          transition-colors duration-300
+          group-hover:text-white
+        "
+      >
+        READ MORE
+
+        <span className="transition-transform duration-300 group-hover:translate-x-2">
+          →
+        </span>
+      </span>
+
+    </div>
+
+  </article>
+</Link>
+
+
+
 
 
 
