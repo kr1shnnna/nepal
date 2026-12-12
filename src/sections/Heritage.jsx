@@ -1,5 +1,5 @@
 
-import { useRef } from "react";
+import { Fragment ,useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -12,6 +12,7 @@ const heritagePlaces = [
     number: "02",
     name: "पशुपतिनाथ",
     english: "PASHUPATINATH",
+    to : "/places/pashupatinath",
     subtitle: "SACRED BANKS OF THE BAGMATI",
     description:
       "A revered Hindu temple complex along the Bagmati River, reflecting centuries of devotion, architecture and tradition.",
@@ -282,61 +283,129 @@ const Heritage = () => {
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
 
-          {heritagePlaces.map((place) => (
-            <article
-              key={place.english}
-              data-heritage-reveal
-              data-parallax-card
-              className="group relative isolate min-h-[460px] overflow-hidden bg-[#263B34] sm:min-h-[520px] lg:min-h-[560px]"
-            >
-              {/* Parallax image */}
-              <div
-                data-heritage-parallax="subtle"
-                className="absolute inset-x-0 -top-[8%] z-0 h-[116%] overflow-hidden will-change-transform"
-              >
-                <img
-                  src={place.image}
-                  alt={place.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  style={{
-                    objectPosition: place.position,
-                  }}
-                  className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                />
-              </div>
+         
 
-              {/* Individual overlay */}
-              <div
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 z-10 bg-gradient-to-t ${place.overlay}`}
-              />
 
-              {/* Location label */}
-              <div className="absolute left-7 top-8 z-20 sm:left-9 sm:top-9">
-                <span className="text-[10px] font-medium tracking-[0.22em] text-white/95 drop-shadow-lg">
-                  {place.number} / {place.english}
-                </span>
-              </div>
+{heritagePlaces.map((place) => {
+  const card = (
+    <article
+      data-heritage-reveal
+      data-parallax-card
+      className="
+        group relative isolate
+        min-h-[460px] overflow-hidden
+        bg-[#263B34]
+        sm:min-h-[520px]
+        lg:min-h-[560px]
+      "
+    >
 
-              {/* Content */}
-              <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-9 lg:p-10">
+      {/* Parallax image */}
 
-                <p className="mb-5 text-[10px] font-medium tracking-[0.23em] text-[#F2C777] drop-shadow-lg">
-                  {place.subtitle}
-                </p>
+      <div
+        data-heritage-parallax="subtle"
+        className="
+          absolute inset-x-0
+          -top-[8%] z-0
+          h-[116%] overflow-hidden
+          will-change-transform
+        "
+      >
+        <img
+          src={place.image}
+          alt={place.imageAlt}
+          loading="lazy"
+          decoding="async"
+          style={{
+            objectPosition: place.position,
+          }}
+          className="
+            h-full w-full object-cover
+            transition-transform duration-1000 ease-out
+            group-hover:scale-105
+          "
+        />
+      </div>
 
-                <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-lg sm:text-5xl">
-                  {place.name}
-                </h3>
 
-                <p className="mt-5 max-w-md text-sm leading-7 text-white/90 drop-shadow-md">
-                  {place.description}
-                </p>
+      {/* Individual overlay */}
 
-              </div>
-            </article>
-          ))}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 z-10 bg-gradient-to-t ${place.overlay}`}
+      />
+
+
+      {/* Location label */}
+
+      <div className="absolute left-7 top-8 z-20 sm:left-9 sm:top-9">
+        <span className="text-[10px] font-medium tracking-[0.22em] text-white/95 drop-shadow-lg">
+          {place.number} / {place.english}
+        </span>
+      </div>
+
+
+      {/* Content */}
+
+      <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-9 lg:p-10">
+
+        <p className="mb-5 text-[10px] font-medium tracking-[0.23em] text-[#F2C777] drop-shadow-lg">
+          {place.subtitle}
+        </p>
+
+        <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-lg sm:text-5xl">
+          {place.name}
+        </h3>
+
+        <p className="mt-5 max-w-md text-sm leading-7 text-white/90 drop-shadow-md">
+          {place.description}
+        </p>
+
+
+        {/* Read More */}
+
+        {place.to && (
+          <span
+            className="
+              mt-6 inline-flex items-center gap-3
+              font-manrope text-[10px] tracking-[0.2em]
+              text-[#E8BF76]
+              transition-colors duration-300
+              group-hover:text-white
+            "
+          >
+            READ MORE
+
+            <span className="transition-transform duration-300 group-hover:translate-x-2">
+              →
+            </span>
+          </span>
+        )}
+
+      </div>
+
+    </article>
+  );
+
+  return (
+    <Fragment key={place.english}>
+      {place.to ? (
+        <Link
+          to={place.to}
+          aria-label={`Read more about ${place.english}`}
+          className="block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8BF76]"
+        >
+          {card}
+        </Link>
+      ) : (
+        card
+      )}
+    </Fragment>
+  );
+})}
+
+
+
 
         </div>
 

@@ -36,6 +36,10 @@ import Mustang from "./pages/destinations/Mustang";
 
 import Bhaktapur from "./pages/destinations/Bhaktapur";
 
+import Pashupatinath from "./pages/destinations/Pashupatinath";
+
+
+
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -366,6 +370,14 @@ useLayoutEffect(() => {
   path="/places/bhaktapur"
   element={<Bhaktapur onScrollTo={scrollToSection} />}
 />
+
+
+
+<Route
+  path="/places/pashupatinath"
+  element={<Pashupatinath onScrollTo={scrollToSection} />}
+/>
+
 
 
 
