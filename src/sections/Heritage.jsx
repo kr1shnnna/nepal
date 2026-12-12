@@ -26,6 +26,7 @@ const heritagePlaces = [
     number: "03",
     name: "पाटन दरबार क्षेत्र",
     english: "PATAN DURBAR SQUARE",
+    to: "/places/patan",
     subtitle: "THE CITY OF FINE ARTS",
     description:
       "Discover historic royal courtyards, intricately carved temples and the extraordinary craftsmanship of the Newar community.",

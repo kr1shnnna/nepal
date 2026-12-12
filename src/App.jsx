@@ -39,6 +39,11 @@ import Bhaktapur from "./pages/destinations/Bhaktapur";
 import Pashupatinath from "./pages/destinations/Pashupatinath";
 
 
+import Patan from "./pages/destinations/Patan";
+
+
+
+
 
 
 
@@ -377,6 +382,13 @@ useLayoutEffect(() => {
   path="/places/pashupatinath"
   element={<Pashupatinath onScrollTo={scrollToSection} />}
 />
+
+
+<Route
+  path="/places/patan"
+  element={<Patan onScrollTo={scrollToSection} />}
+/>
+
 
 
 
