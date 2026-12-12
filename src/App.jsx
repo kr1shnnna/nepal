@@ -14,6 +14,8 @@ import {
   Link,
 } from "react-router-dom";
 
+import { Analytics } from "@vercel/analytics/react";
+
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -437,6 +439,7 @@ function App() {
   return (
     <BrowserRouter>
       <AppContent />
+      <Analytics />
     </BrowserRouter>
   );
 }
