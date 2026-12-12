@@ -3,6 +3,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { Link } from "react-router-dom";  
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -153,63 +154,125 @@ const Heritage = () => {
           </p>
         </div>
 
-        {/* =================================
-            01 — BHAKTAPUR
-            FULL-WIDTH FEATURE
-        ================================= */}
+     
 
-        <article
-          data-heritage-reveal
-          data-parallax-card
-          className="group relative isolate mb-7 min-h-[430px] overflow-hidden bg-[#263B34] sm:min-h-[520px] lg:mb-10 lg:min-h-[620px]"
-        >
-          {/* Parallax image */}
-          <div
-            data-heritage-parallax="featured"
-            className="absolute inset-x-0 -top-[8%] z-0 h-[116%] overflow-hidden will-change-transform"
-          >
-            <img
-              src="/images/heritage-bhaktapur.jpg"
-              alt="Bhaktapur Durbar Square and traditional Newari architecture"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-center brightness-[1.06] transition-transform duration-1000 ease-out group-hover:scale-105"
-            />
-          </div>
 
-          {/* Cinematic overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#101E19]/85 via-[#101E19]/15 to-[#101E19]/5"
-          />
 
-          {/* Location label */}
-          <div className="absolute left-7 top-7 z-20 sm:left-10 sm:top-10">
-            <span className="text-[10px] font-medium tracking-[0.22em] text-white drop-shadow-lg">
-              01 / BHAKTAPUR
-            </span>
-          </div>
+{/* =================================
+    01: BHAKTAPUR
+    FULL-WIDTH CLICKABLE FEATURE
+================================= */}
 
-          {/* Content */}
-          <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-10 lg:p-14">
+<Link
+  to="/places/bhaktapur"
+  aria-label="Read more about Bhaktapur"
+  className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8BF76]"
+>
+  <article
+    data-heritage-reveal
+    data-parallax-card
+    className="
+      group relative isolate mb-7
+      min-h-[430px] overflow-hidden
+      bg-[#263B34]
+      sm:min-h-[520px]
+      lg:mb-10 lg:min-h-[620px]
+      cursor-pointer
+    "
+  >
 
-            <p className="mb-5 text-[10px] font-medium tracking-[0.25em] text-[#F2C777] drop-shadow-lg">
-              THE LIVING HERITAGE OF NEPAL
-            </p>
+    {/* Parallax image */}
 
-            <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-lg sm:text-5xl lg:text-6xl">
-              भक्तपुर दरबार क्षेत्र
-            </h3>
+    <div
+      data-heritage-parallax="featured"
+      className="
+        absolute inset-x-0
+        -top-[8%] z-0
+        h-[116%] overflow-hidden
+        will-change-transform
+      "
+    >
+      <img
+        src="/images/heritage-bhaktapur.jpg"
+        alt="Bhaktapur Durbar Square and traditional Newari architecture"
+        loading="lazy"
+        decoding="async"
+        className="
+          h-full w-full object-cover object-center
+          brightness-[1.06]
+          transition-transform duration-1000 ease-out
+          group-hover:scale-105
+        "
+      />
+    </div>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 drop-shadow-lg sm:text-base">
-              A historic city of intricate wood carvings,
-              traditional courtyards and magnificent
-              Newari architecture, where history lives
-              in every corner.
-            </p>
 
-          </div>
-        </article>
+    {/* Cinematic overlay */}
+
+    <div
+      aria-hidden="true"
+      className="
+        pointer-events-none absolute inset-0 z-10
+        bg-gradient-to-t
+        from-[#101E19]/85
+        via-[#101E19]/15
+        to-[#101E19]/5
+      "
+    />
+
+
+    {/* Location label */}
+
+    <div className="absolute left-7 top-7 z-20 sm:left-10 sm:top-10">
+      <span className="text-[10px] font-medium tracking-[0.22em] text-white drop-shadow-lg">
+        01 / BHAKTAPUR
+      </span>
+    </div>
+
+
+    {/* Content */}
+
+    <div className="absolute inset-x-0 bottom-0 z-20 p-7 sm:p-10 lg:p-14">
+
+      <p className="mb-5 text-[10px] font-medium tracking-[0.25em] text-[#F2C777] drop-shadow-lg">
+        THE LIVING HERITAGE OF NEPAL
+      </p>
+
+      <h3 className="font-deva text-4xl font-medium leading-tight text-[#FFF8EA] drop-shadow-lg sm:text-5xl lg:text-6xl">
+        भक्तपुर दरबार क्षेत्र
+      </h3>
+
+      <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 drop-shadow-lg sm:text-base">
+        A historic city of intricate wood carvings,
+        traditional courtyards and magnificent
+        Newari architecture, where history lives
+        in every corner.
+      </p>
+
+
+      <span
+  className="
+    mt-6 inline-flex items-center gap-3
+    font-manrope text-[10px] tracking-[0.2em]
+    text-[#E8BF76]
+    transition-colors duration-300
+    group-hover:text-white
+  "
+>
+  READ MORE
+
+  <span className="transition-transform duration-300 group-hover:translate-x-2">
+    →
+  </span>
+</span>
+
+    </div>
+
+  </article>
+</Link>
+
+
+
 
         {/* =================================
             02 — PASHUPATINATH

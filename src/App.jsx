@@ -34,6 +34,10 @@ import Pokhara from "./pages/destinations/Pokhara";
 
 import Mustang from "./pages/destinations/Mustang";
 
+import Bhaktapur from "./pages/destinations/Bhaktapur";
+
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 
@@ -141,19 +145,23 @@ function AppContent() {
 
 
  
-  const isHome = location.pathname === "/";
-const isDiscoverReturn = isHome && location.hash === "#discover";
+ const isHome = location.pathname === "/";
 
-const pageHasEntered = hasEntered || isDiscoverReturn;
+const isHomepageSectionReturn =
+  isHome &&
+  ["#discover", "#heritage"].includes(location.hash);
+
+const pageHasEntered = hasEntered || isHomepageSectionReturn;
 
 const showLandingIntro = isHome && !pageHasEntered;
 
 
 useLayoutEffect(() => {
-  if (isDiscoverReturn && !hasEntered) {
+  if (isHomepageSectionReturn && !hasEntered) {
     setHasEntered(true);
   }
-}, [isDiscoverReturn, hasEntered]);
+}, [isHomepageSectionReturn, hasEntered]);
+
 
 
 
@@ -326,6 +334,7 @@ useLayoutEffect(() => {
             hasEntered={pageHasEntered}
             setHasEntered={setHasEntered}
             showLandingIntro={showLandingIntro}
+            scrollToSection={scrollToSection}
           />
         }
       />
@@ -350,6 +359,15 @@ useLayoutEffect(() => {
   path="/places/mustang"
   element={<Mustang onScrollTo={scrollToSection} />}
 />
+
+
+
+<Route
+  path="/places/bhaktapur"
+  element={<Bhaktapur onScrollTo={scrollToSection} />}
+/>
+
+
 
 
       {/* 404 */}
